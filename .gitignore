@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+.DS_Store
+# Dataset tidak diunggah ke repository (±144 MB, ikuti ketentuan lisensi Kaggle)
+data/*.csv
+coverage

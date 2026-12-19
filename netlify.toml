@@ -1,0 +1,7 @@
+# Deployment Matrix Lab ke Netlify (situs statis hasil Vite).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

@@ -1,0 +1,33 @@
+/*
+ * Design tokens Matrix Lab — "Scientific Research Workspace".
+ * Warna algoritma bersifat fungsional: hijau = Iteratif (Standard), tembaga = Rekursif (Strassen).
+ * Teks tembaga memakai varian lebih gelap agar kontras ≥ 4,5 : 1 pada latar putih.
+ */
+:root {
+  --ml-bg: #f7f7f5;
+  --ml-surface: #ffffff;
+  --ml-text: #202520;
+  --ml-text-2: #686d67;
+  --ml-green: #365849;
+  --ml-green-soft: #e6ece9;
+  --ml-copper: #b66a38;
+  --ml-copper-text: #8a4c22;
+  --ml-copper-soft: #f4ebe4;
+  --ml-border: #dddfda;
+  --ml-border-strong: #c7cac3;
+  --ml-hybrid: #686d67;
+  --ml-danger: #9b2c2c;
+  --ml-danger-soft: #f6e8e6;
+  --ml-ok: #365849;
+
+  /* Skala divergen heatmap korelasi (titik tengah 0 = putih). Sengaja berbeda dari warna algoritma. */
+  --ml-corr-neg: #2f5d7c;
+  --ml-corr-pos: #9c3a35;
+
+  --ml-radius-sm: 4px;
+  --ml-radius: 6px;
+  --ml-radius-lg: 8px;
+
+  --ml-font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ml-font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}

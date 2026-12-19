@@ -1,0 +1,1071 @@
+{
+  "aplikasi": "Matrix Lab",
+  "runId": 5,
+  "config": {
+    "algorithm": "both",
+    "repetitions": 5,
+    "warmup": 2,
+    "seed": 2026,
+    "includeHybrid": false,
+    "hybridThreshold": 64,
+    "mode": "square",
+    "sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      20,
+      32,
+      50,
+      64,
+      100,
+      128,
+      256,
+      512,
+      1024
+    ]
+  },
+  "status": "done",
+  "progress": {
+    "done": 14,
+    "total": 14,
+    "label": "Selesai"
+  },
+  "rows": [
+    {
+      "mode": "square",
+      "x": 1,
+      "n": 1,
+      "sizeLabel": "n = 1",
+      "dims": "1×1 · 1×1",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 0.00003499825008516744,
+          "max": 0.00004999750012499375,
+          "mean": 0.00004399780011139141,
+          "median": 0.000044997750119478945,
+          "std": 0.0000057551444624721665,
+          "samples": [
+            0.000047497625128056825,
+            0.000044997750119478945,
+            0.000042497875099260115,
+            0.00003499825008516744,
+            0.00004999750012499375
+          ],
+          "batch": 40002,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 0.00007615529197810297,
+          "max": 0.00012962602890660444,
+          "mean": 0.0000975435867510126,
+          "median": 0.00009559919631711173,
+          "std": 0.000021841360809731464,
+          "samples": [
+            0.00012962602890660444,
+            0.00010694147384191249,
+            0.00009559919631711173,
+            0.00007939594271133141,
+            0.00007615529197810297
+          ],
+          "batch": 61716,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 1,
+        "scalarMultiplications": 1,
+        "hybridLeafCalls": 0,
+        "blockSize": 1,
+        "blockProducts": 1,
+        "paddedDims": [
+          1,
+          1,
+          1
+        ]
+      },
+      "effective": "n′ = 1",
+      "diffMs": 0.00005060144619763278,
+      "speedup": 0.4706917197317965,
+      "speedupNote": null,
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 0,
+        "maxRelError": 0,
+        "violations": 0,
+        "rows": 1,
+        "cols": 1,
+        "tolerance": {
+          "atol": 1e-9,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 1×1 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 2,
+      "n": 2,
+      "sizeLabel": "n = 2",
+      "dims": "2×2 · 2×2",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 0.000057499999999223896,
+          "max": 0.00007416666666589056,
+          "mean": 0.00006466666666635621,
+          "median": 0.00006416666666433837,
+          "std": 0.000006168918507333585,
+          "samples": [
+            0.000057499999999223896,
+            0.00006583333333255723,
+            0.00007416666666589056,
+            0.00006166666666977108,
+            0.00006416666666433837
+          ],
+          "batch": 120000,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 0.0008415554265545176,
+          "max": 0.001668601276842716,
+          "mean": 0.0011549622750961618,
+          "median": 0.0011462565292958311,
+          "std": 0.0003320759916942708,
+          "samples": [
+            0.0012333139872315727,
+            0.001668601276842716,
+            0.0008850841555561712,
+            0.0008415554265545176,
+            0.0011462565292958311
+          ],
+          "batch": 6892,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 8,
+        "scalarMultiplications": 7,
+        "hybridLeafCalls": 0,
+        "blockSize": 2,
+        "blockProducts": 1,
+        "paddedDims": [
+          2,
+          2,
+          2
+        ]
+      },
+      "effective": "n′ = 2",
+      "diffMs": 0.0010820898626314928,
+      "speedup": 0.05597932489314348,
+      "speedupNote": "Variasi pengukuran tinggi (CV 29%).",
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 6.938893903907228e-17,
+        "maxRelError": 8.418401124889953e-16,
+        "violations": 0,
+        "rows": 2,
+        "cols": 2,
+        "tolerance": {
+          "atol": 1e-9,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 2×2 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 4,
+      "n": 4,
+      "sizeLabel": "n = 4",
+      "dims": "4×4 · 4×4",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 0.000600000000015522,
+          "max": 0.0013666666666977108,
+          "mean": 0.0008733333333395422,
+          "median": 0.0008333333333333334,
+          "std": 0.0002982821185155567,
+          "samples": [
+            0.0006833333333488554,
+            0.0008333333333333334,
+            0.0008833333333022892,
+            0.000600000000015522,
+            0.0013666666666977108
+          ],
+          "batch": 6000,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 0.003205128205128205,
+          "max": 0.005128205128096582,
+          "mean": 0.0043240093239659055,
+          "median": 0.004778554778663324,
+          "std": 0.000879354988845028,
+          "samples": [
+            0.004953379953379953,
+            0.003205128205128205,
+            0.004778554778663324,
+            0.0035547785545614633,
+            0.005128205128096582
+          ],
+          "batch": 1716,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 57,
+        "scalarMultiplications": 49,
+        "hybridLeafCalls": 0,
+        "blockSize": 4,
+        "blockProducts": 1,
+        "paddedDims": [
+          4,
+          4,
+          4
+        ]
+      },
+      "effective": "n′ = 4",
+      "diffMs": 0.00394522144532999,
+      "speedup": 0.17439024389847774,
+      "speedupNote": "Variasi pengukuran tinggi (CV 36%).",
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 4.579669976578771e-16,
+        "maxRelError": 3.877570935996409e-15,
+        "violations": 0,
+        "rows": 4,
+        "cols": 4,
+        "tolerance": {
+          "atol": 1.6707105344838427e-9,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 4×4 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 8,
+      "n": 8,
+      "sizeLabel": "n = 8",
+      "dims": "8×8 · 8×8",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 0.0016193433894884062,
+          "max": 0.0018189884649925166,
+          "mean": 0.0017435669920265926,
+          "median": 0.0017524401065600109,
+          "std": 0.00007779803870652688,
+          "samples": [
+            0.0017968056788139157,
+            0.0017524401065600109,
+            0.0017302573202781135,
+            0.0016193433894884062,
+            0.0018189884649925166
+          ],
+          "batch": 4508,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 0.01675000000046566,
+          "max": 0.033000000000465664,
+          "mean": 0.02410000000009313,
+          "median": 0.022249999999767168,
+          "std": 0.007659960835498685,
+          "samples": [
+            0.022249999999767168,
+            0.01724999999976717,
+            0.033000000000465664,
+            0.01675000000046566,
+            0.03125
+          ],
+          "batch": 400,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 400,
+        "scalarMultiplications": 343,
+        "hybridLeafCalls": 0,
+        "blockSize": 8,
+        "blockProducts": 1,
+        "paddedDims": [
+          8,
+          8,
+          8
+        ]
+      },
+      "effective": "n′ = 8",
+      "diffMs": 0.020497559893207156,
+      "speedup": 0.0787613531046449,
+      "speedupNote": "Variasi pengukuran tinggi (CV 34%).",
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 1.1102230246251565e-15,
+        "maxRelError": 3.531129819908287e-13,
+        "violations": 0,
+        "rows": 8,
+        "cols": 8,
+        "tolerance": {
+          "atol": 2.6650303544425285e-9,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 8×8 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 16,
+      "n": 16,
+      "sizeLabel": "n = 16",
+      "dims": "16×16 · 16×16",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 0.006333333333022892,
+          "max": 0.010166666666821887,
+          "mean": 0.0082333333332402,
+          "median": 0.00799999999968956,
+          "std": 0.0017264285550824014,
+          "samples": [
+            0.009833333333178113,
+            0.006833333333488554,
+            0.006333333333022892,
+            0.010166666666821887,
+            0.00799999999968956
+          ],
+          "batch": 600,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 0.06442307692039041,
+          "max": 0.112500000001791,
+          "mean": 0.08153846153828244,
+          "median": 0.07596153846064296,
+          "std": 0.019757217243385014,
+          "samples": [
+            0.08846153846332946,
+            0.06442307692039041,
+            0.112500000001791,
+            0.06634615384525834,
+            0.07596153846064296
+          ],
+          "batch": 104,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 2801,
+        "scalarMultiplications": 2401,
+        "hybridLeafCalls": 0,
+        "blockSize": 16,
+        "blockProducts": 1,
+        "paddedDims": [
+          16,
+          16,
+          16
+        ]
+      },
+      "effective": "n′ = 16",
+      "diffMs": 0.0679615384609534,
+      "speedup": 0.10531645569335728,
+      "speedupNote": "Variasi pengukuran tinggi (CV 26%).",
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 6.38378239159465e-15,
+        "maxRelError": 8.636120459944269e-14,
+        "violations": 0,
+        "rows": 16,
+        "cols": 16,
+        "tolerance": {
+          "atol": 4.3298224915469415e-9,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 16×16 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 20,
+      "n": 20,
+      "sizeLabel": "n = 20",
+      "dims": "20×20 · 20×20",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 0.011666666666666667,
+          "max": 0.02149999999984478,
+          "mean": 0.014000000000000002,
+          "median": 0.012333333333178114,
+          "std": 0.004204825270423538,
+          "samples": [
+            0.02149999999984478,
+            0.012333333333178114,
+            0.011666666666666667,
+            0.0125,
+            0.012000000000310441
+          ],
+          "batch": 600,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 0.36999999997206034,
+          "max": 0.9,
+          "mean": 0.4820000000018626,
+          "median": 0.38000000002793966,
+          "std": 0.23370922104115774,
+          "samples": [
+            0.38000000002793966,
+            0.37999999998137357,
+            0.38000000002793966,
+            0.36999999997206034,
+            0.9
+          ],
+          "batch": 10,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 19608,
+        "scalarMultiplications": 16807,
+        "hybridLeafCalls": 0,
+        "blockSize": 32,
+        "blockProducts": 1,
+        "paddedDims": [
+          32,
+          32,
+          32
+        ]
+      },
+      "effective": "n′ = 32",
+      "diffMs": 0.36766666669476156,
+      "speedup": 0.03245614034808237,
+      "speedupNote": "Variasi pengukuran tinggi (CV 62%).",
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 1.2323475573339238e-14,
+        "maxRelError": 2.3911335669328596e-13,
+        "violations": 0,
+        "rows": 20,
+        "cols": 20,
+        "tolerance": {
+          "atol": 4.793577351809487e-9,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 20×20 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 32,
+      "n": 32,
+      "sizeLabel": "n = 32",
+      "dims": "32×32 · 32×32",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 0.0425531914893617,
+          "max": 0.05319148936170213,
+          "mean": 0.04680851063730711,
+          "median": 0.04574468084908229,
+          "std": 0.004321297023193734,
+          "samples": [
+            0.04574468084908229,
+            0.0425531914893617,
+            0.05319148936170213,
+            0.043617021277586515,
+            0.048936170208802886
+          ],
+          "batch": 94,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 0.35384615385331786,
+          "max": 0.6653846153774514,
+          "mean": 0.42153846154061075,
+          "median": 0.36538461538461536,
+          "std": 0.1364056775734818,
+          "samples": [
+            0.36538461538461536,
+            0.36538461538461536,
+            0.6653846153774514,
+            0.35384615385331786,
+            0.3576923077030537
+          ],
+          "batch": 26,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 19608,
+        "scalarMultiplications": 16807,
+        "hybridLeafCalls": 0,
+        "blockSize": 32,
+        "blockProducts": 1,
+        "paddedDims": [
+          32,
+          32,
+          32
+        ]
+      },
+      "effective": "n′ = 32",
+      "diffMs": 0.3196399345355331,
+      "speedup": 0.12519596863959365,
+      "speedupNote": "Variasi pengukuran tinggi (CV 37%).",
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 2.6201263381153694e-14,
+        "maxRelError": 6.60476928176172e-13,
+        "violations": 0,
+        "rows": 32,
+        "cols": 32,
+        "tolerance": {
+          "atol": 6.400977334355129e-9,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 32×32 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 50,
+      "n": 50,
+      "sizeLabel": "n = 50",
+      "dims": "50×50 · 50×50",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 0.15199999999254943,
+          "max": 0.1919999999925494,
+          "mean": 0.16719999999552965,
+          "median": 0.16799999998882412,
+          "std": 0.016589153078350585,
+          "samples": [
+            0.1919999999925494,
+            0.16799999998882412,
+            0.15200000001117586,
+            0.17199999999254942,
+            0.15199999999254943
+          ],
+          "batch": 25,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 2.3999999999068677,
+          "max": 4.4500000001862645,
+          "mean": 2.860000000055879,
+          "median": 2.4500000001862645,
+          "std": 0.8905054745042297,
+          "samples": [
+            2.3999999999068677,
+            4.4500000001862645,
+            2.5499999998137355,
+            2.4500000001862645,
+            2.4500000001862645
+          ],
+          "batch": 2,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 137257,
+        "scalarMultiplications": 117649,
+        "hybridLeafCalls": 0,
+        "blockSize": 64,
+        "blockProducts": 1,
+        "paddedDims": [
+          64,
+          64,
+          64
+        ]
+      },
+      "effective": "n′ = 64",
+      "diffMs": 2.2820000001974403,
+      "speedup": 0.06857142856165375,
+      "speedupNote": "Variasi pengukuran tinggi (CV 36%).",
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 7.527312106958561e-14,
+        "maxRelError": 3.7903785465204165e-12,
+        "violations": 0,
+        "rows": 50,
+        "cols": 50,
+        "tolerance": {
+          "atol": 1.0555504905038592e-8,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 50×50 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 64,
+      "n": 64,
+      "sizeLabel": "n = 64",
+      "dims": "64×64 · 64×64",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 0.34615384615384615,
+          "max": 0.476923076937405,
+          "mean": 0.390769230767798,
+          "median": 0.35384615385331786,
+          "std": 0.057409563568970506,
+          "samples": [
+            0.476923076937405,
+            0.4230769230769231,
+            0.3538461538174978,
+            0.35384615385331786,
+            0.34615384615384615
+          ],
+          "batch": 13,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 2.3500000000931323,
+          "max": 2.8500000000931323,
+          "mean": 2.5300000000279397,
+          "median": 2.4500000001862645,
+          "std": 0.1923538406142926,
+          "samples": [
+            2.449999999953434,
+            2.8500000000931323,
+            2.4500000001862645,
+            2.5499999998137355,
+            2.3500000000931323
+          ],
+          "batch": 2,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 137257,
+        "scalarMultiplications": 117649,
+        "hybridLeafCalls": 0,
+        "blockSize": 64,
+        "blockProducts": 1,
+        "paddedDims": [
+          64,
+          64,
+          64
+        ]
+      },
+      "effective": "n′ = 64",
+      "diffMs": 2.0961538463329465,
+      "speedup": 0.14442700156180255,
+      "speedupNote": null,
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 9.547918011776346e-14,
+        "maxRelError": 4.7251711486299195e-12,
+        "violations": 0,
+        "rows": 64,
+        "cols": 64,
+        "tolerance": {
+          "atol": 1.0098448566882585e-8,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 64×64 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 100,
+      "n": 100,
+      "sizeLabel": "n = 100",
+      "dims": "100×100 · 100×100",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 1.275000000023283,
+          "max": 1.6499999999068677,
+          "mean": 1.424999999976717,
+          "median": 1.375,
+          "std": 0.14031215195838997,
+          "samples": [
+            1.6499999999068677,
+            1.375,
+            1.4499999999534339,
+            1.275000000023283,
+            1.375
+          ],
+          "batch": 4,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 17.199999999720603,
+          "max": 17.90000000037253,
+          "mean": 17.50000000009313,
+          "median": 17.300000000279397,
+          "std": 0.3240370349706902,
+          "samples": [
+            17.90000000037253,
+            17.799999999813735,
+            17.300000000279397,
+            17.199999999720603,
+            17.300000000279397
+          ],
+          "batch": 1,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 960800,
+        "scalarMultiplications": 823543,
+        "hybridLeafCalls": 0,
+        "blockSize": 128,
+        "blockProducts": 1,
+        "paddedDims": [
+          128,
+          128,
+          128
+        ]
+      },
+      "effective": "n′ = 128",
+      "diffMs": 15.925000000279397,
+      "speedup": 0.07947976878484356,
+      "speedupNote": null,
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 2.4646951146678475e-13,
+        "maxRelError": 1.2649081864329062e-11,
+        "violations": 0,
+        "rows": 100,
+        "cols": 100,
+        "tolerance": {
+          "atol": 1.4693728299011706e-8,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 100×100 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 128,
+      "n": 128,
+      "sizeLabel": "n = 128",
+      "dims": "128×128 · 128×128",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 2.5499999998137355,
+          "max": 2.949999999953434,
+          "mean": 2.7799999999348075,
+          "median": 2.75,
+          "std": 0.15652475846291655,
+          "samples": [
+            2.75,
+            2.75,
+            2.5499999998137355,
+            2.949999999953434,
+            2.8999999999068677
+          ],
+          "batch": 2,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 16.600000000093132,
+          "max": 17.399999999906868,
+          "mean": 16.80000000009313,
+          "median": 16.700000000186265,
+          "std": 0.3391164990601422,
+          "samples": [
+            17.399999999906868,
+            16.700000000186265,
+            16.700000000186265,
+            16.600000000093132,
+            16.600000000093132
+          ],
+          "batch": 1,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 960800,
+        "scalarMultiplications": 823543,
+        "hybridLeafCalls": 0,
+        "blockSize": 128,
+        "blockProducts": 1,
+        "paddedDims": [
+          128,
+          128,
+          128
+        ]
+      },
+      "effective": "n′ = 128",
+      "diffMs": 13.950000000186265,
+      "speedup": 0.16467065868079805,
+      "speedupNote": null,
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 3.554934124849751e-13,
+        "maxRelError": 1.4383230079581482e-10,
+        "violations": 0,
+        "rows": 128,
+        "cols": 128,
+        "tolerance": {
+          "atol": 1.392885768074034e-8,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 128×128 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 256,
+      "n": 256,
+      "sizeLabel": "n = 256",
+      "dims": "256×256 · 256×256",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 19.600000000093132,
+          "max": 20.200000000186265,
+          "mean": 19.880000000074507,
+          "median": 19.899999999906868,
+          "std": 0.238746727724316,
+          "samples": [
+            20.200000000186265,
+            19.700000000186265,
+            19.600000000093132,
+            19.899999999906868,
+            20
+          ],
+          "batch": 1,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 116.10000000009313,
+          "max": 122.6999999997206,
+          "mean": 120.01999999992549,
+          "median": 120.29999999981374,
+          "std": 2.4396721090082725,
+          "samples": [
+            119.89999999990687,
+            120.29999999981374,
+            122.6999999997206,
+            121.10000000009313,
+            116.10000000009313
+          ],
+          "batch": 1,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 6725601,
+        "scalarMultiplications": 5764801,
+        "hybridLeafCalls": 0,
+        "blockSize": 256,
+        "blockProducts": 1,
+        "paddedDims": [
+          256,
+          256,
+          256
+        ]
+      },
+      "effective": "n′ = 256",
+      "diffMs": 100.39999999990687,
+      "speedup": 0.16541978387313117,
+      "speedupNote": null,
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 1.4419576643831533e-12,
+        "maxRelError": 2.02389905823615e-10,
+        "violations": 0,
+        "rows": 256,
+        "cols": 256,
+        "tolerance": {
+          "atol": 2.3899678059994148e-8,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 256×256 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 512,
+      "n": 512,
+      "sizeLabel": "n = 512",
+      "dims": "512×512 · 512×512",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 180.5,
+          "max": 194.20000000018626,
+          "mean": 186.87999999998138,
+          "median": 187,
+          "std": 5.297829744397077,
+          "samples": [
+            180.5,
+            194.20000000018626,
+            183.39999999990687,
+            189.29999999981374,
+            187
+          ],
+          "batch": 1,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 809.9000000003725,
+          "max": 1010.5999999996275,
+          "mean": 882.9000000000931,
+          "median": 885.4000000003725,
+          "std": 80.07056263051082,
+          "samples": [
+            885.4000000003725,
+            1010.5999999996275,
+            888.7000000001863,
+            819.8999999999069,
+            809.9000000003725
+          ],
+          "batch": 1,
+          "warmupRuns": 2
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 47079208,
+        "scalarMultiplications": 40353607,
+        "hybridLeafCalls": 0,
+        "blockSize": 512,
+        "blockProducts": 1,
+        "paddedDims": [
+          512,
+          512,
+          512
+        ]
+      },
+      "effective": "n′ = 512",
+      "diffMs": 698.4000000003725,
+      "speedup": 0.2112039756041578,
+      "speedupNote": null,
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 5.761169319384862e-12,
+        "maxRelError": 1.3593446437098693e-8,
+        "violations": 0,
+        "rows": 512,
+        "cols": 512,
+        "tolerance": {
+          "atol": 3.5113450475732954e-8,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 512×512 elemen sesuai dalam toleransi."
+      }
+    },
+    {
+      "mode": "square",
+      "x": 1024,
+      "n": 1024,
+      "sizeLabel": "n = 1024",
+      "dims": "1024×1024 · 1024×1024",
+      "timings": {
+        "standard": {
+          "n": 5,
+          "min": 1285.1000000000931,
+          "max": 1888.7000000001863,
+          "mean": 1530.3200000000186,
+          "median": 1535.1000000000931,
+          "std": 256.2394817354578,
+          "samples": [
+            1535.1000000000931,
+            1288.1999999997206,
+            1285.1000000000931,
+            1654.5,
+            1888.7000000001863
+          ],
+          "batch": 1,
+          "warmupRuns": 2
+        },
+        "strassen": {
+          "n": 5,
+          "min": 5886.600000000093,
+          "max": 6503.899999999907,
+          "mean": 6167.4600000000555,
+          "median": 6158.800000000279,
+          "std": 261.6347320215866,
+          "samples": [
+            6344.700000000186,
+            5886.600000000093,
+            6158.800000000279,
+            5943.299999999814,
+            6503.899999999907
+          ],
+          "batch": 1,
+          "warmupRuns": 1
+        }
+      },
+      "strassenStats": {
+        "recursiveCalls": 329554457,
+        "scalarMultiplications": 282475249,
+        "hybridLeafCalls": 0,
+        "blockSize": 1024,
+        "blockProducts": 1,
+        "paddedDims": [
+          1024,
+          1024,
+          1024
+        ]
+      },
+      "effective": "n′ = 1024",
+      "diffMs": 4623.700000000186,
+      "speedup": 0.24925310125349476,
+      "speedupNote": null,
+      "fastest": "standard",
+      "validation": {
+        "passed": true,
+        "maxAbsError": 1.787547887488472e-11,
+        "maxRelError": 1.1894388212349979e-8,
+        "violations": 0,
+        "rows": 1024,
+        "cols": 1024,
+        "tolerance": {
+          "atol": 5.703368907425745e-8,
+          "rtol": 1e-9
+        },
+        "message": "Valid: 1024×1024 elemen sesuai dalam toleransi."
+      }
+    }
+  ],
+  "startedAt": "2026-12-16T16:03:40.712Z",
+  "datasetLabel": null,
+  "env": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+    "platform": "Linux x86_64",
+    "hardwareConcurrency": 4,
+    "deviceMemoryGB": 16,
+    "crossOriginIsolated": false,
+    "timerResolutionMs": 0.09999999962747097,
+    "measuredAt": "2026-12-16T16:03:40.727Z"
+  },
+  "totalMs": 56837.89999999991
+}

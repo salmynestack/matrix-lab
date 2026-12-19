@@ -1,0 +1,388 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme {
+  --color-bg: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-ink: #202520;
+  --color-ink-2: #686d67;
+  --color-green: #365849;
+  --color-green-soft: #e6ece9;
+  --color-copper: #b66a38;
+  --color-copper-text: #8a4c22;
+  --color-copper-soft: #f4ebe4;
+  --color-line: #dddfda;
+  --color-line-strong: #c7cac3;
+  --color-danger: #9b2c2c;
+  --color-danger-soft: #f6e8e6;
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+/*
+ * Gaya dasar dan komponen ditempatkan di cascade layer Tailwind (base/components) agar
+ * utility class Tailwind (mt-*, text-*, dll.) pada elemen yang sama tetap dapat menimpanya.
+ */
+@layer base {
+  ol {
+    list-style: decimal;
+  }
+  ul {
+    list-style: disc;
+  }
+}
+
+@layer components {
+  html {
+    background: var(--ml-bg);
+    color: var(--ml-text);
+    font-family: var(--ml-font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: var(--ml-green-soft);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ml-green);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: var(--ml-green);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .num,
+  .mono {
+    font-family: var(--ml-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Tipografi konten ---------- */
+
+  .prose-ml {
+    max-width: 72ch;
+  }
+  .prose-ml p {
+    margin: 0 0 0.75rem;
+  }
+  .prose-ml ul,
+  .prose-ml ol {
+    margin: 0 0 0.75rem;
+    padding-left: 1.25rem;
+  }
+  .prose-ml li {
+    margin-bottom: 0.25rem;
+  }
+  .prose-ml code,
+  .code-inline {
+    font-family: var(--ml-font-mono);
+    font-size: 0.88em;
+    background: #eef0ec;
+    border-radius: var(--ml-radius-sm);
+    padding: 0.05em 0.3em;
+  }
+
+  .h-page {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .h-section {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    font-weight: 600;
+    margin: 0;
+  }
+  .h-sub {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  /* ---------- Bagian halaman: dipisah garis horizontal, bukan kartu ---------- */
+  .ml-section {
+    border-top: 1px solid var(--ml-border);
+    padding: 2rem 0;
+  }
+  .ml-section:first-child {
+    border-top: 0;
+  }
+
+  /* Panel hanya untuk area yang benar-benar berfungsi sebagai alat (konfigurasi, unggah). */
+  .ml-panel {
+    background: var(--ml-surface);
+    border: 1px solid var(--ml-border);
+    border-radius: var(--ml-radius-lg);
+  }
+
+  /* ---------- Kontrol ---------- */
+  .ml-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font: inherit;
+    font-weight: 500;
+    font-size: 0.93rem;
+    border-radius: var(--ml-radius);
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--ml-border-strong);
+    background: var(--ml-surface);
+    color: var(--ml-text);
+    cursor: pointer;
+  }
+  .ml-btn:hover:not(:disabled) {
+    border-color: var(--ml-text-2);
+  }
+  .ml-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .ml-btn-primary {
+    background: var(--ml-green);
+    border-color: var(--ml-green);
+    color: #fff;
+  }
+  .ml-btn-primary:hover:not(:disabled) {
+    background: #2b4a3c;
+    border-color: #2b4a3c;
+  }
+  .ml-btn-sm {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .ml-input,
+  .ml-select {
+    font: inherit;
+    font-size: 0.93rem;
+    border: 1px solid var(--ml-border-strong);
+    border-radius: var(--ml-radius);
+    background: var(--ml-surface);
+    color: var(--ml-text);
+    padding: 0.4rem 0.6rem;
+    min-width: 0;
+  }
+  .ml-input.num {
+    font-size: 0.88rem;
+  }
+  .ml-input[aria-invalid='true'] {
+    border-color: var(--ml-danger);
+  }
+
+  .ml-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ml-text);
+    margin-bottom: 0.35rem;
+  }
+  .ml-hint {
+    font-size: 0.82rem;
+    color: var(--ml-text-2);
+  }
+
+  /* Segmented control (pilihan eksklusif) */
+  .ml-seg {
+    display: inline-flex;
+    border: 1px solid var(--ml-border-strong);
+    border-radius: var(--ml-radius);
+    overflow: hidden;
+    background: var(--ml-surface);
+  }
+  .ml-seg button {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.7rem;
+    border: 0;
+    border-left: 1px solid var(--ml-border);
+    background: transparent;
+    color: var(--ml-text-2);
+    cursor: pointer;
+  }
+  .ml-seg button:first-child {
+    border-left: 0;
+  }
+  .ml-seg button[aria-pressed='true'] {
+    background: var(--ml-text);
+    color: #fff;
+  }
+
+  /* Chip ukuran input (toggle) */
+  .ml-chip {
+    font-family: var(--ml-font-mono);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid var(--ml-border-strong);
+    border-radius: var(--ml-radius-sm);
+    background: var(--ml-surface);
+    color: var(--ml-text-2);
+    padding: 0.2rem 0.45rem;
+    cursor: pointer;
+  }
+  .ml-chip[aria-pressed='true'] {
+    border-color: var(--ml-green);
+    background: var(--ml-green-soft);
+    color: var(--ml-green);
+  }
+
+  /* ---------- Tabel data ---------- */
+  .ml-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--ml-border);
+    border-radius: var(--ml-radius);
+    background: var(--ml-surface);
+  }
+  .ml-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .ml-table th,
+  .ml-table td {
+    padding: 0.45rem 0.7rem;
+    border-bottom: 1px solid var(--ml-border);
+    text-align: left;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+  .ml-table thead th {
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--ml-text-2);
+    background: #fafaf8;
+    position: sticky;
+    top: 0;
+  }
+  .ml-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .ml-table td.num,
+  .ml-table th.num {
+    text-align: right;
+  }
+  /* Judul kolom angka tetap memakai font antarmuka; hanya isinya yang monospace. */
+  .ml-table th.num {
+    font-family: var(--ml-font-sans);
+    font-variant-numeric: normal;
+  }
+  .ml-table tbody tr:hover td {
+    background: #fbfbf9;
+  }
+
+  /* ---------- Status ---------- */
+  .ml-status-ok {
+    color: var(--ml-green);
+  }
+  .ml-status-bad {
+    color: var(--ml-danger);
+  }
+  .ml-swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    vertical-align: baseline;
+  }
+
+  /* ---------- Matriks dengan kurung siku ---------- */
+  .ml-matrix {
+    position: relative;
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+  }
+  .ml-matrix::before,
+  .ml-matrix::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    border: 1.5px solid var(--ml-text);
+  }
+  .ml-matrix::before {
+    left: 0;
+    border-right: 0;
+  }
+  .ml-matrix::after {
+    right: 0;
+    border-left: 0;
+  }
+  .ml-matrix table {
+    border-collapse: collapse;
+    font-family: var(--ml-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+  }
+  .ml-matrix td {
+    padding: 0.1rem 0.45rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* ---------- Pseudocode ---------- */
+  .ml-code {
+    font-family: var(--ml-font-mono);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    background: var(--ml-surface);
+    border: 1px solid var(--ml-border);
+    border-left: 3px solid var(--ml-text-2);
+    border-radius: var(--ml-radius);
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    white-space: pre;
+    margin: 0;
+  }
+  .ml-code.is-iterative {
+    border-left-color: var(--ml-green);
+  }
+  .ml-code.is-recursive {
+    border-left-color: var(--ml-copper);
+  }
+
+  /* Persamaan */
+  .ml-eq {
+    font-family: var(--ml-font-mono);
+    font-size: 0.9rem;
+    padding: 0.6rem 0.9rem;
+    background: #f1f2ef;
+    border-radius: var(--ml-radius);
+    display: block;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* Progress */
+  .ml-progress {
+    height: 4px;
+    background: var(--ml-border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .ml-progress > div {
+    height: 100%;
+    background: var(--ml-green);
+    transition: width 0.2s linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
